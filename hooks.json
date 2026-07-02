@@ -1,0 +1,81 @@
+{
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); proj=$(printf '%s' \"$input\" | jq -r '(.cwd // \"\") | split(\"/\") | last'); [ -z \"$proj\" ] && proj='Claude Code'; sid=$(printf '%s' \"$input\" | jq -r '.session_id // empty'); ~/.claude/alert-start.sh \"$proj\" 'Waiting for your input' \"$sid\""
+          }
+        ]
+      }
+    ],
+    "Elicitation": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); proj=$(printf '%s' \"$input\" | jq -r '(.cwd // \"\") | split(\"/\") | last'); [ -z \"$proj\" ] && proj='Claude Code'; sid=$(printf '%s' \"$input\" | jq -r '.session_id // empty'); ~/.claude/alert-start.sh \"$proj\" 'Claude has a question' \"$sid\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); sid=$(printf '%s' \"$input\" | jq -r '.session_id // empty'); ~/.claude/alert-stop.sh \"$sid\"; printf '%s' \"$input\" | ~/.claude/notify-stop.sh Glass 'Task finished'"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); sid=$(printf '%s' \"$input\" | jq -r '.session_id // empty'); ~/.claude/alert-stop.sh \"$sid\"; echo \"$input\" | ~/.claude/notify-stop.sh Basso 'Task stopped with an error'"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); sid=$(printf '%s' \"$input\" | jq -r '.session_id // empty'); ~/.claude/alert-stop.sh \"$sid\""
+          }
+        ]
+      }
+    ],
+    "PermissionDenied": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); sid=$(printf '%s' \"$input\" | jq -r '.session_id // empty'); ~/.claude/alert-stop.sh \"$sid\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); sid=$(printf '%s' \"$input\" | jq -r '.session_id // empty'); ~/.claude/alert-stop.sh \"$sid\""
+          }
+        ]
+      }
+    ]
+  }
+}
